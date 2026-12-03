@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.66.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.66.2-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -386,6 +386,8 @@ Juicity شمارنده‌ی ترافیک ندارد و همه‌ی کاربرا�
 
 | نسخه | تغییرات مهم |
 |---|---|
+| v1.66.2 | اسکن IP تمیز: پرسش از DoH کلودفلر و نمایش آدرس‌هایی که دیده شد |
+| v1.66.1 | رفع باگ: دامنه‌ی پشت پروکسی کلودفلر که رکورد IPv6 داشت در اسکن IP تمیز شناخته نمی‌شد |
 | v1.66 | انتخاب گواهی TLS برای هر اینباند، OpenConnect و Juicity |
 | v1.65 | مسیریابی «ایران مستقیم» در کانفیگ‌های کلاینت؛ خط وضعیت در اشتراک |
 | v1.64 | اسم‌گذاری جدید کانفیگ‌ها، صفحه‌ی به‌روزرسانی پنل، منوی مرتب ترمینال، Juicity در Clash، IP تمیز در کانفیگ‌های JSON |

@@ -5,7 +5,7 @@
 **A personal VPN and proxy management panel**<br>
 Persian (RTL) · English · Russian interface
 
-![version](https://img.shields.io/badge/version-1.66.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.66.2-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -387,6 +387,8 @@ Open **Server → Server diagnostics**; it checks engines, ports, firewall, cert
 
 | Version | Highlights |
 |---|---|
+| v1.66.2 | Clean-IP scan: falls back to Cloudflare DoH and shows the addresses it saw |
+| v1.66.1 | Fix: proxied (orange cloud) domains with IPv6 records were not recognised in the clean-IP scan |
 | v1.66 | Choose the TLS certificate per inbound, for OpenConnect and for Juicity |
 | v1.65 | "Iran direct" routing in client configs; status lines in the subscription |
 | v1.64 | New config naming, in-panel update page, tidy terminal menu, Juicity in Clash, clean IPs in JSON configs |
