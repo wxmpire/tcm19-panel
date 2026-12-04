@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.68.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.70.2-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -386,6 +386,9 @@ Juicity شمارنده‌ی ترافیک ندارد و همه‌ی کاربرا�
 
 | نسخه | تغییرات مهم |
 |---|---|
+| v1.69 | ضریب مصرف (همین سرور و نودها)؛ دکمه‌ی ذخیره‌ی جدا در هر کادر تنظیمات |
+| v1.70 | پروتکل MASQUE (Xray): اینباند و کارت صفحه‌ی اشتراک |
+| v1.68.1 | تنظیمات عمومی: هر بخش در کادر جدا |
 | v1.68 | مسیر مخفی برای آدرس پنل؛ موقع نصب پورت و مسیر پرسیده می‌شود |
 | v1.67 | صفحه‌ی لاگ سرویس‌ها؛ عملیات گروهی روی کاربران (افزودن روز و حجم، ریست مصرف) |
 | v1.66.4 | صفحه‌ی اشتراک: راهنمای سریع سه‌مرحله‌ای برای DNSTT و Slipstream |
