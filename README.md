@@ -5,7 +5,7 @@
 **A personal VPN and proxy management panel**<br>
 Persian (RTL) · English · Russian interface
 
-![version](https://img.shields.io/badge/version-1.66.3-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.68.0-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -104,7 +104,7 @@ INSTALL_XRAY=1 INSTALL_SINGBOX=1 \
 bash <(curl -Ls https://raw.githubusercontent.com/wxmpire/TCM19-panel/main/install.sh) https://raw.githubusercontent.com/wxmpire/TCM19-panel/main/vpnpanel-installer.tgz
 ```
 
-Variables: `PANEL_MODE` (`ip` or `domain`), `PANEL_DOMAIN`, `PANEL_PORT`, `PANEL_USER`, `PANEL_PASS`, `INSTALL_XRAY`, `INSTALL_SINGBOX`, `INSTALL_MIHOMO`, `INSTALL_WIREGUARD`.
+Variables: `PANEL_MODE` (`ip` or `domain`), `PANEL_DOMAIN`, `PANEL_PORT`, `PANEL_PATH` (secret path, `none` = no path), `PANEL_USER`, `PANEL_PASS`, `INSTALL_XRAY`, `INSTALL_SINGBOX`, `INSTALL_MIHOMO`, `INSTALL_WIREGUARD`.
 
 ### Install from a package file (no hosting needed)
 
@@ -387,6 +387,9 @@ Open **Server → Server diagnostics**; it checks engines, ports, firewall, cert
 
 | Version | Highlights |
 |---|---|
+| v1.68 | Secret path for the panel address; install asks for port and path |
+| v1.67 | Service logs page; bulk actions on users (add days / data, reset usage) |
+| v1.66.4 | Subscription page: quick 3-step guide for DNSTT and Slipstream |
 | v1.66.3 | dnstt install: Go module mirrors when proxy.golang.org returns 403 |
 | v1.66.2 | Clean-IP scan: falls back to Cloudflare DoH and shows the addresses it saw |
 | v1.66.1 | Fix: proxied (orange cloud) domains with IPv6 records were not recognised in the clean-IP scan |

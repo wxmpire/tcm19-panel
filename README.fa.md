@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.66.3-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.68.0-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -105,7 +105,7 @@ INSTALL_XRAY=1 INSTALL_SINGBOX=1 \
 bash <(curl -Ls https://raw.githubusercontent.com/wxmpire/TCM19-panel/main/install.sh) https://raw.githubusercontent.com/wxmpire/TCM19-panel/main/vpnpanel-installer.tgz
 ```
 
-متغیرها: `PANEL_MODE` (`ip` یا `domain`)، `PANEL_DOMAIN`، `PANEL_PORT`، `PANEL_USER`، `PANEL_PASS`، `INSTALL_XRAY`، `INSTALL_SINGBOX`، `INSTALL_MIHOMO`، `INSTALL_WIREGUARD`.
+متغیرها: `PANEL_MODE` (`ip` یا `domain`)، `PANEL_DOMAIN`، `PANEL_PORT`، `PANEL_PATH` (مسیر مخفی؛ `none` = بدون مسیر)، `PANEL_USER`، `PANEL_PASS`، `INSTALL_XRAY`، `INSTALL_SINGBOX`، `INSTALL_MIHOMO`، `INSTALL_WIREGUARD`.
 
 ### نصب از روی فایل (بدون هاست)
 
@@ -386,6 +386,9 @@ Juicity شمارنده‌ی ترافیک ندارد و همه‌ی کاربرا�
 
 | نسخه | تغییرات مهم |
 |---|---|
+| v1.68 | مسیر مخفی برای آدرس پنل؛ موقع نصب پورت و مسیر پرسیده می‌شود |
+| v1.67 | صفحه‌ی لاگ سرویس‌ها؛ عملیات گروهی روی کاربران (افزودن روز و حجم، ریست مصرف) |
+| v1.66.4 | صفحه‌ی اشتراک: راهنمای سریع سه‌مرحله‌ای برای DNSTT و Slipstream |
 | v1.66.3 | نصب dnstt: آینه‌های ماژول Go وقتی proxy.golang.org خطای 403 می‌دهد |
 | v1.66.2 | اسکن IP تمیز: پرسش از DoH کلودفلر و نمایش آدرس‌هایی که دیده شد |
 | v1.66.1 | رفع باگ: دامنه‌ی پشت پروکسی کلودفلر که رکورد IPv6 داشت در اسکن IP تمیز شناخته نمی‌شد |

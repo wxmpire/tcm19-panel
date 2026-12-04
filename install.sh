@@ -3,7 +3,7 @@
 #
 # One-liner:   bash <(curl -Ls https://YOUR-HOST/install.sh) https://YOUR-HOST/vpnpanel-installer.tgz
 # From folder: bash install.sh
-# Optional env (skips the matching question): PANEL_MODE=ip|domain PANEL_DOMAIN=example.com PANEL_PORT=34567
+# Optional env (skips the matching question): PANEL_MODE=ip|domain PANEL_DOMAIN=example.com PANEL_PORT=34567 PANEL_PATH=mysecret|none
 #   PANEL_USER=name PANEL_PASS=secret INSTALL_XRAY=y|n INSTALL_SINGBOX=y|n INSTALL_MIHOMO=y|n INSTALL_WIREGUARD=y|n INSTALL_OPENVPN=y|n PANEL_URL=https://.../vpnpanel-installer.tgz
 set -uo pipefail
 
@@ -92,14 +92,34 @@ if [ "$UPGRADE" = 0 ]; then
   [ -n "$ADMIN_USER" ] || ADMIN_USER="$(rand_str 8 'a-z0-9')"
   ADMIN_PASS="${PANEL_PASS:-$(ask "Admin password (Enter = random): " "")}"
   [ -n "$ADMIN_PASS" ] || ADMIN_PASS="$(rand_str 16 'A-Za-z0-9')"
-  # 3) engines, one by one
+  # 3) panel port and secret path (Enter = random)
+  while :; do
+    PIN="${PANEL_PORT:-$(ask "Panel port 1-65535 (Enter = random): " "")}"
+    if [ -z "$PIN" ]; then PIN="$(rand_port)"; break; fi
+    if [[ "$PIN" =~ ^[0-9]+$ ]] && [ "$PIN" -ge 1 ] && [ "$PIN" -le 65535 ] && ! ss -ltn 2>/dev/null | awk '{print $4}' | grep -q ":$PIN\$"; then break; fi
+    warn "Port '$PIN' is invalid or already in use"; PANEL_PORT=""
+  done
+  PANEL_PORT="$PIN"
+  # secret path: the text after the port, e.g. https://host:PORT/SECRET/  ("none" = no path)
+  while :; do
+    if [ -n "${PANEL_PATH+x}" ]; then SPIN="$PANEL_PATH"; else SPIN="$(ask "Secret path after the port, 4-64 letters/digits/-/_ (Enter = random, none = no path): " "")"; fi
+    SPIN="$(printf '%s' "$SPIN" | sed -E 's#^/+##; s#/+$##')"
+    case "$SPIN" in
+      "") SECRET_PATH="$(rand_str 12 'A-Za-z0-9')"; break ;;
+      none|None|NONE|-) SECRET_PATH=""; break ;;
+    esac
+    case "$(printf '%s' "$SPIN" | tr 'A-Z' 'a-z')" in api|static|sub|node-pack|dnstt-client|dns-query|speed|miniapp) warn "'$SPIN' is a reserved name"; unset PANEL_PATH; continue ;; esac
+    if printf '%s' "$SPIN" | grep -Eq '^[A-Za-z0-9_-]{4,64}$'; then SECRET_PATH="$SPIN"; break; fi
+    warn "Secret path must be 4-64 letters, digits, - or _"; unset PANEL_PATH
+  done
+  # 4) engines, one by one
   for E in XRAY SINGBOX MIHOMO WIREGUARD OPENVPN; do
     case "$E" in XRAY) L="Xray";; SINGBOX) L="sing-box (Hysteria2, TUIC, ...)";; MIHOMO) L="Mihomo (Mieru, Sudoku, ShadowQUIC, TrustTunnel)";; WIREGUARD) L="WireGuard";; OPENVPN) L="OpenVPN";; esac
     v="INSTALL_$E"; envyn "${!v:-}"; r=$?
     if [ $r = 2 ]; then yesno "Install $L?" y && r=0 || r=1; fi
     case "$E" in XRAY) DO_XRAY=$((r==0?1:0));; SINGBOX) DO_SB=$((r==0?1:0));; MIHOMO) DO_ML=$((r==0?1:0));; WIREGUARD) DO_WG=$((r==0?1:0));; OPENVPN) DO_OV=$((r==0?1:0));; esac
   done
-  # 4) Telegram bot (optional)
+  # 5) Telegram bot (optional)
   if [ -n "$BOT_TOKEN" ]; then DO_BOT=1
   else
     envyn "${INSTALL_BOT:-}"; r=$?
@@ -115,6 +135,7 @@ if [ "$UPGRADE" = 0 ]; then
   fi
   echo
   echo " Address : $([ "$MODE" = domain ] && echo "domain $DOMAIN (https)" || echo "server IP (http)")"
+  echo " Port    : $PANEL_PORT    Path: /${SECRET_PATH:-}"
   echo " Engines : xray=$DO_XRAY sing-box=$DO_SB mihomo=$DO_ML wireguard=$DO_WG openvpn=$DO_OV"
   echo "====================================================="
 else
@@ -239,12 +260,13 @@ fi
 # ---------- admin account (fresh install) ----------
 if [ "$UPGRADE" = 0 ]; then
   say "Creating admin account"
-  PANEL_U="$ADMIN_USER" PANEL_P="$ADMIN_PASS" pyrun - <<'PY' || die "Could not create the admin account"
+  PANEL_U="$ADMIN_USER" PANEL_P="$ADMIN_PASS" SECRET_PATH_V="${SECRET_PATH:-}" pyrun - <<'PY' || die "Could not create the admin account"
 import os
 from app import db, security
 db.init()
 if not db.admin_count():
     db.create_admin(os.environ["PANEL_U"], security.hash_password(os.environ["PANEL_P"]))
+db.set_settings({"secret_path": os.environ.get("SECRET_PATH_V", "")})
 PY
 fi
 
@@ -357,7 +379,9 @@ echo
 echo "================ Done ================"
 echo "Version:  $(python3 -c 'import sys;sys.path.insert(0,"/opt/vpnpanel");from app.version import VERSION;print(VERSION)' 2>/dev/null)"
 if [ "$(systemctl is-active vpnpanel)" = active ]; then
-  if [ "$TLS" = 1 ]; then echo "Panel:    https://$DOMAIN:$PORT"; else echo "Panel:    http://$IP:$PORT"; fi
+  if [ "$UPGRADE" = 0 ]; then SPATH="${SECRET_PATH:-}"; else SPATH="$(cd "$P" && PANEL_HOME="$P" "$P/venv/bin/python" -c 'from app import db;print(db.get_settings().get("secret_path",""))' 2>/dev/null)"; fi
+  if [ "$TLS" = 1 ]; then echo "Panel:    https://$DOMAIN:$PORT${SPATH:+/$SPATH/}"; else echo "Panel:    http://$IP:$PORT${SPATH:+/$SPATH/}"; fi
+  [ -n "$SPATH" ] && echo "          (the secret path is part of the address; without it the panel answers 404. Change it in Settings, or: tcm19 path)"
   if [ "$UPGRADE" = 0 ]; then
     echo "Username: $ADMIN_USER"
     echo "Password: $ADMIN_PASS"
