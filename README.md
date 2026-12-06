@@ -5,7 +5,7 @@
 **A personal VPN and proxy management panel**<br>
 Persian (RTL) · English · Russian interface
 
-![version](https://img.shields.io/badge/version-1.73.5-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.73.6-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -397,6 +397,7 @@ Open **Server → Server diagnostics**; it checks engines, ports, firewall, cert
 | v1.73.3 | Sales bot plans: WireGuard, OpenVPN, per-country exits |
 | v1.73.4 | Sales bot plans: Telegram proxy + Cisco (OpenConnect) delivery |
 | v1.73.5 | Per-user switches for Telegram proxy and OpenConnect (user form + sales-bot plans) |
+| v1.73.6 | Sales bot: plan categories + category buttons inside submenus |
 | v1.68.1 | General settings: each section in its own card |
 | v1.68 | Secret path for the panel address; install asks for port and path |
 | v1.67 | Service logs page; bulk actions on users (add days / data, reset usage) |
