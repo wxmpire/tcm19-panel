@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.73.2-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.73.5-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -393,6 +393,9 @@ Juicity شمارنده‌ی ترافیک ندارد و همه‌ی کاربرا�
 | v1.73 | ربات فروش تلگرام (کارت، کیف پول، کریپتو، زرین‌پال؛ منو، پلن و سفارش قابل ویرایش) |
 | v1.73.1 | ربات فروش: نمایش خطای تأیید، رفع پلن بدون اینباند |
 | v1.73.2 | ربات‌ها: کار با مسیر مخفی پنل (رفع HTTP 404 در تأیید سفارش) |
+| v1.73.3 | پلن‌های ربات فروش: WireGuard، OpenVPN، خروجی هر کشور |
+| v1.73.4 | پلن‌های ربات فروش: پروکسی تلگرام و سیسکو |
+| v1.73.5 | کلید جدا برای هر کاربر: پروکسی تلگرام و سیسکو |
 | v1.68.1 | تنظیمات عمومی: هر بخش در کادر جدا |
 | v1.68 | مسیر مخفی برای آدرس پنل؛ موقع نصب پورت و مسیر پرسیده می‌شود |
 | v1.67 | صفحه‌ی لاگ سرویس‌ها؛ عملیات گروهی روی کاربران (افزودن روز و حجم، ریست مصرف) |
