@@ -65,7 +65,7 @@ fi
 
 # ================= questions (skipped when updating an existing install) =================
 UPGRADE=0; [ -f "$SVC" ] && UPGRADE=1
-MODE="ip"; DOMAIN=""; ADMIN_USER=""; ADMIN_PASS=""; DO_XRAY=1; DO_SB=1; DO_ML=1; DO_WG=1; DO_OV=1; DO_BOT=0; BOT_TOKEN="${TG_TOKEN:-}"; BOT_OWNER="${TG_OWNER:-}"
+MODE="ip"; DOMAIN=""; ADMIN_USER=""; ADMIN_PASS=""; DO_XRAY=1; DO_SB=1; DO_ML=1; DO_WG=1; DO_OV=1; DO_BOT=0; SHOP_TOKEN="${SHOP_TOKEN:-}"; BOT_TOKEN="${TG_TOKEN:-}"; BOT_OWNER="${TG_OWNER:-}"
 
 if [ "$UPGRADE" = 0 ]; then
   echo
@@ -131,6 +131,15 @@ if [ "$UPGRADE" = 0 ]; then
         BOT_OWNER="${TG_OWNER:-$(ask "   Your numeric Telegram ID (Enter = skip, pair later with a code): " "")}"
         DO_BOT=1
       fi
+    fi
+  fi
+  # 6) Sales bot (optional, a second bot just for selling subscriptions)
+  if [ -z "$SHOP_TOKEN" ]; then
+    envyn "${INSTALL_SHOP:-}"; r=$?
+    if [ $r = 2 ]; then yesno "Create a second Telegram bot for SELLING subscriptions? (plans, wallet, card/crypto/online payment; edited from the panel)" n && r=0 || r=1; fi
+    if [ $r = 0 ]; then
+      echo "   Create a NEW bot in @BotFather (/newbot) - it must be a different bot from the management bot - and paste its token."
+      SHOP_TOKEN="$(ask "   Sales bot token (Enter = skip, you can add it later in the panel): " "")"
     fi
   fi
   echo
@@ -364,7 +373,12 @@ if [ "$DO_BOT" = 1 ] && [ -n "$BOT_TOKEN" ]; then
     [ -n "$PAIR" ] && echo "   -> Open your bot in Telegram and send:  /start $PAIR   (valid 24h, makes you the bot admin)"
   fi
 fi
+if [ -n "$SHOP_TOKEN" ]; then
+  say "Setting up the sales bot"
+  ( cd "$P" && PANEL_HOME="$P" "$P/venv/bin/python" -m app.panelctl shop-setup "$SHOP_TOKEN" ) || warn "Sales bot setup failed (check the token / internet access); you can add it later in the panel: Settings > Sales bot"
+fi
 systemctl try-restart tcm19-bot 2>/dev/null || true
+systemctl try-restart tcm19-shop 2>/dev/null || true
 if [ "$UPGRADE" = 0 ] && [ "$DO_OV" = 1 ]; then
   python3 - <<'PY' 2>/dev/null || true
 import sqlite3
