@@ -5,7 +5,7 @@
 **A personal VPN and proxy management panel**<br>
 Persian (RTL) · English · Russian interface
 
-![version](https://img.shields.io/badge/version-1.75.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.75.1-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -401,6 +401,7 @@ Open **Server → Server diagnostics**; it checks engines, ports, firewall, cert
 | v1.74.0 | Sales bot: visual bot designer, guided buy flow, coupons, referral, manual/reseller plans |
 | v1.74.1 | Sales bot: unlimited submenu depth |
 | v1.75.0 | Sales bot: sell from other servers/panels (TCM19 node, Marzban, 3x-ui, webhook) |
+| v1.75.1 | Sales bot plans: device, speed and reset limits |
 | v1.68.1 | General settings: each section in its own card |
 | v1.68 | Secret path for the panel address; install asks for port and path |
 | v1.67 | Service logs page; bulk actions on users (add days / data, reset usage) |

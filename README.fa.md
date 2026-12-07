@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.75.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.75.1-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
@@ -400,6 +400,7 @@ Juicity شمارنده‌ی ترافیک ندارد و همه‌ی کاربرا�
 | v1.74.0 | ربات فروش: طراحی ربات (نمای شبیه تلگرام)، مسیر خرید، کد تخفیف، رفرال، پلن دستی و نمایندگی |
 | v1.74.1 | ربات فروش: زیرمنو تا هر عمق |
 | v1.75.0 | ربات فروش: فروش از سرور/پنل دیگر (نود TCM19، مرزبان، 3x-ui، وب‌هوک) |
+| v1.75.1 | پلن‌های ربات فروش: محدودیت دستگاه، سرعت و ریست حجم |
 | v1.68.1 | تنظیمات عمومی: هر بخش در کادر جدا |
 | v1.68 | مسیر مخفی برای آدرس پنل؛ موقع نصب پورت و مسیر پرسیده می‌شود |
 | v1.67 | صفحه‌ی لاگ سرویس‌ها؛ عملیات گروهی روی کاربران (افزودن روز و حجم، ریست مصرف) |
