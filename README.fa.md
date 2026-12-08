@@ -7,7 +7,7 @@
 **پنل شخصی مدیریت VPN و پروکسی**<br>
 رابط فارسی راست‌چین · English · Русский
 
-![version](https://img.shields.io/badge/version-1.76.0-2f6fed?style=flat-square)
+![version](https://img.shields.io/badge/version-1.77.0-2f6fed?style=flat-square)
 ![python](https://img.shields.io/badge/FastAPI-SQLite-009688?style=flat-square)
 ![os](https://img.shields.io/badge/Ubuntu%20%2F%20Debian-supported-e95420?style=flat-square)
 ![engines](https://img.shields.io/badge/engines-11-8957e5?style=flat-square)
